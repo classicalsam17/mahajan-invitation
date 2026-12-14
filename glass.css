@@ -1,0 +1,33 @@
+/* drifting colour behind the glass */
+body::before{content:"";position:fixed;inset:-15%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 20% 25%,#f4a51c55,transparent 30%),radial-gradient(circle at 80% 35%,#a3243d40,transparent 32%),radial-gradient(circle at 35% 80%,#4f7a4640,transparent 34%),radial-gradient(circle at 85% 85%,#e58f9b55,transparent 28%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(6%,-5%) scale(1.1)}}
+.arch,.announce>*,.count,section:has(>address),#contacts article,#gallery button,figcaption{background:linear-gradient(135deg,#ffffffa6,#ffffff47);border:1px solid #ffffffcc;box-shadow:0 12px 34px #6b162424,inset 0 1px 0 #fff,0 0 0 1px #a97a1f66}
+.arch,.count,section:has(>address),#contacts article,figcaption,.announce{-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
+.announce{background:linear-gradient(90deg,transparent,#ffffff99,transparent)}.announce>*{all:revert;font-family:"Tiro Devanagari Marathi",serif;color:var(--maroon)}.announce h3{font-size:clamp(1.55rem,6.5vw,2.8rem);font-weight:400}
+.count,section:has(>address){border-radius:28px;max-width:min(884px,calc(100% - 28px))}
+figcaption{border-radius:18px;padding:10px}
+#timer div{background:linear-gradient(160deg,#8a2233e6,#4d0f1ae6);box-shadow:inset 0 1px 0 #ffffff55,0 8px 20px #6b162455}
+#timer b{display:block}
+#contacts article,#gallery button{position:relative;transition:opacity 1.1s,transform 1.1s,translate .35s,box-shadow .35s}
+@media(hover:hover){#contacts article:hover,#gallery button:hover{translate:0 -7px;box-shadow:0 22px 40px #6b162438,0 0 0 2px var(--gold)}}
+#gallery img{transition:scale .6s}#gallery button:hover img{scale:1.03}
+/* light sweep on buttons */
+.btn,#open{position:relative;overflow:hidden;box-shadow:inset 0 1px 0 #ffffff66,0 6px 16px #3d241440;transition:translate .2s}
+.btn::after,#open::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff80 50%,transparent 65%);translate:-110% 0;animation:sweep 4.5s ease-in-out infinite}
+@keyframes sweep{55%,100%{translate:110% 0}}
+.btn:active{translate:0 2px}
+#open{background:#fbf3dfc4;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+dialog{background:#2a150bb8;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:20px}
+dialog[open]{animation:pop .4s ease-out}
+dialog::backdrop{background:#1f120a99;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@keyframes pop{from{opacity:0;scale:.92}}
+/* turning mandala and soft light rays behind Ganesha */
+.hero{isolation:isolate}
+.hero::before,.hero::after{content:"";position:absolute;z-index:-1;left:50%;top:40%;width:min(540px,96vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;mask:radial-gradient(circle,#000 20%,transparent 70%)}
+.hero::before{background:repeating-conic-gradient(#a97a1f40 0 3deg,transparent 3deg 15deg),repeating-radial-gradient(transparent 0 26px,#a97a1f40 27px 29px);animation:turn 90s linear infinite}
+.hero::after{background:repeating-conic-gradient(#f4a51c33 0 10deg,transparent 10deg 30deg);animation:turn 40s linear infinite reverse}
+@keyframes turn{to{rotate:360deg}}
+#progress{position:fixed;top:0;left:0;height:4px;width:100%;z-index:10;transform-origin:left;scale:0 1;background:linear-gradient(90deg,var(--saffron),var(--gold),var(--maroon))}
+@media(prefers-reduced-motion:reduce){*::after,*::before,dialog{animation:none!important}}
+html,body{overflow-x:clip}
+#music{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:10;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:#fbf3dfcc;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:1.4rem;cursor:pointer;box-shadow:0 8px 20px #3d241455}#music[hidden]{display:none}
